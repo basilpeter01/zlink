@@ -1,0 +1,16 @@
+{
+  "name": "zlink",
+  "version": "1.0.0",
+  "description": "Serverless URL shortener using Firebase Hosting, Firestore, and a local Node.js CLI",
+  "type": "module",
+  "bin": {
+    "zlink": "./bin/zlink.js"
+  },
+  "scripts": {
+    "start": "node bin/zlink.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "firebase-admin": "^14.7.0"
+  }
+}
