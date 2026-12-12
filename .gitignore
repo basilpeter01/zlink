@@ -3,4 +3,5 @@ serviceAccountKey.json
 *-firebase-adminsdk-*.json
 .env
 .firebase/
+public/firebase-config.js
 
