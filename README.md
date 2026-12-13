@@ -38,3 +38,19 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 - A Firebase project on the Spark (free) plan with Cloud Firestore enabled in Production mode
 - A registered Web app inside the Firebase project
 - A service account private key JSON generated from Project Settings → Service accounts
+
+
+### Installation
+
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/basilpeter01/zlink.git
+   cd zlink
+   npm install
+   ```
+
+2. Install the Firebase CLI and log in (one-time setup):
+   ```bash
+   npm install -g firebase-tools
+   firebase login
+   ```
