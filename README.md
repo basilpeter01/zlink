@@ -15,3 +15,16 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 - Enforces Firestore Security Rules so public visitors can only fetch a single known link and increment `clicks` by `+1`; listing, creating, editing URLs, and deleting are blocked.
 - Provides four CLI commands: `add`, `stats`, `ls`, and `rm`.
 - Keeps both the Admin service account key and the local Web SDK config file out of Git.
+
+
+## Tech Stack
+
+| Layer | Tool / Library | Purpose |
+| --- | --- | --- |
+| CLI Runtime | Node.js (v20+, ESM) | Runs `bin/zlink.js` locally |
+| Admin SDK | `firebase-admin` | Creates, reads, lists, and deletes documents from the CLI |
+| Env Loading | `dotenv` | Loads `BASE_URL` from `.env` regardless of working directory |
+| Database | Firebase Firestore (Spark plan) | Stores `meta/counter` and `urls/{shortId}` |
+| Hosting | Firebase Hosting | Serves `public/index.html` and `public/404.html` with catch-all rewrites |
+| Client SDK | Firebase Web SDK v11 (CDN ES modules) | Fetches `long_url` and increments `clicks` in the browser |
+| Deployment | `firebase-tools` | Deploys `firestore.rules` and `public/` |
