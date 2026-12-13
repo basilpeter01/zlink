@@ -28,3 +28,13 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 | Hosting | Firebase Hosting | Serves `public/index.html` and `public/404.html` with catch-all rewrites |
 | Client SDK | Firebase Web SDK v11 (CDN ES modules) | Fetches `long_url` and increments `clicks` in the browser |
 | Deployment | `firebase-tools` | Deploys `firestore.rules` and `public/` |
+
+
+## Getting Started / Setup Instructions
+
+### Prerequisites
+
+- Node.js v20 or newer and `npm`
+- A Firebase project on the Spark (free) plan with Cloud Firestore enabled in Production mode
+- A registered Web app inside the Firebase project
+- A service account private key JSON generated from Project Settings → Service accounts
