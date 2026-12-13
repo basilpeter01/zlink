@@ -54,3 +54,9 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
    npm install -g firebase-tools
    firebase login
    ```
+
+3. Optionally symlink the CLI so `zlink` can be run from any directory:
+   ```bash
+   chmod +x bin/zlink.js
+   ln -s "$(pwd)/bin/zlink.js" ~/.local/bin/zlink
+   ```
