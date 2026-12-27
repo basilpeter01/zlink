@@ -16,7 +16,6 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 - Provides four CLI commands: `add`, `stats`, `ls`, and `rm`.
 - Keeps both the Admin service account key and the local Web SDK config file out of Git.
 
-
 ## Tech Stack
 
 | Layer | Tool / Library | Purpose |
@@ -29,7 +28,6 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 | Client SDK | Firebase Web SDK v11 (CDN ES modules) | Fetches `long_url` and increments `clicks` in the browser |
 | Deployment | `firebase-tools` | Deploys `firestore.rules` and `public/` |
 
-
 ## Getting Started / Setup Instructions
 
 ### Prerequisites
@@ -38,7 +36,6 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
 - A Firebase project on the Spark (free) plan with Cloud Firestore enabled in Production mode
 - A registered Web app inside the Firebase project
 - A service account private key JSON generated from Project Settings → Service accounts
-
 
 ### Installation
 
@@ -80,7 +77,6 @@ Upload the Firestore rules and static Hosting files:
 firebase deploy --only firestore:rules,hosting
 ```
 
-
 ### Usage
 
 ```bash
@@ -91,7 +87,6 @@ zlink rm 100000                           # Deletes a short link
 ```
 
 If you did not create the symlink, run the commands with `node bin/zlink.js ...`.
-
 
 ## How It Works
 
@@ -108,7 +103,6 @@ urls/
                         created_at: Timestamp
                       }
 ```
-
 
 ### Write Path (Local CLI)
 
@@ -128,14 +122,12 @@ urls/
 
 `firestore.rules` permits `get` on individual `urls/{shortId}` documents and `update` only when `clicks` is the sole modified field, remains an integer, and increases by exactly `1`. Every other read and write operation (including `list`, `create`, `delete`, and all access to `meta/counter`) is denied.
 
-
 ## Limitations & Future Improvements
 
 - **Client-side redirect instead of HTTP 302:** Because redirection happens in browser JavaScript, tools like `curl -L` and link-preview scrapers (such as messaging apps) only see the HTML shell instead of an HTTP redirect header. Moving the redirect path to a lightweight server or Cloud Function would fix this.
 - **Click-count timeout trade-off:** The 400 ms race before `window.location.replace()` reduces lost writes, but very slow connections can still cancel the `updateDoc` request before it completes.
 - **Single counter document:** Using one `meta/counter` document works fine for now. Switching to random IDs or range allocation would remove that bottleneck.
 - **Basic analytics only:** Currently only a total click integer is stored to stay within Spark plan quotas. Adding optional referrer, timestamp, or region tracking could be explored.
-
 
 ## License
 
