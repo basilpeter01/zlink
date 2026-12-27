@@ -127,3 +127,8 @@ urls/
 ### Security Model
 
 `firestore.rules` permits `get` on individual `urls/{shortId}` documents and `update` only when `clicks` is the sole modified field, remains an integer, and increases by exactly `1`. Every other read and write operation (including `list`, `create`, `delete`, and all access to `meta/counter`) is denied.
+
+
+## License
+
+This project is released under the MIT License.
