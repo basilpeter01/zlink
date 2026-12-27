@@ -129,12 +129,12 @@ urls/
 `firestore.rules` permits `get` on individual `urls/{shortId}` documents and `update` only when `clicks` is the sole modified field, remains an integer, and increases by exactly `1`. Every other read and write operation (including `list`, `create`, `delete`, and all access to `meta/counter`) is denied.
 
 
-## Known Limitations & Future Improvements
+## Limitations & Future Improvements
 
 - **Client-side redirect instead of HTTP 302:** Because redirection happens in browser JavaScript, tools like `curl -L` and link-preview scrapers (such as messaging apps) only see the HTML shell instead of an HTTP redirect header. Moving the redirect path to a lightweight server or Cloud Function would fix this.
 - **Click-count timeout trade-off:** The 400 ms race before `window.location.replace()` reduces lost writes, but very slow connections can still cancel the `updateDoc` request before it completes.
-- **Single counter document:** Using one `meta/counter` document works fine for personal use, though Firestore limits sustained writes on a single document to roughly 1 write/second. Switching to random IDs or range allocation would remove that bottleneck.
-- **Basic analytics only:** Currently only a total click integer is stored to stay well within Spark plan quotas. Adding optional referrer, timestamp, or region tracking could be explored later.
+- **Single counter document:** Using one `meta/counter` document works fine for now. Switching to random IDs or range allocation would remove that bottleneck.
+- **Basic analytics only:** Currently only a total click integer is stored to stay within Spark plan quotas. Adding optional referrer, timestamp, or region tracking could be explored.
 
 
 ## License
