@@ -108,3 +108,22 @@ urls/
                         created_at: Timestamp
                       }
 ```
+
+
+### Write Path (Local CLI)
+
+1. `bin/zlink.js` validates the URL with `lib/validate.js`.
+2. `lib/firebase.js` authenticates with `firebase-admin` using `serviceAccountKey.json` (which bypasses Security Rules).
+3. A Firestore transaction reads `meta/counter.next_id`, increments it by `1`, encodes the value to Base62 via `lib/base62.js`, and writes `urls/{shortId}` with `clicks: 0` and a server timestamp.
+4. The CLI prints `${BASE_URL}/${shortId}` and exits.
+
+### Read Path (Visitor Browser)
+
+1. `firebase.json` rewrites every path (such as `/100000`) to `public/index.html`.
+2. The script extracts `shortId` from `window.location.pathname` and calls `getDoc(doc(db, 'urls', shortId))` using the Web SDK config from `public/firebase-config.js`.
+3. If the document exists and `long_url` uses `http:` or `https:`, the browser sends `updateDoc(ref, { clicks: increment(1) })`, racing it against a 400 ms timeout so a slow network does not stall navigation.
+4. `window.location.replace(longUrl)` redirects the visitor to the destination.
+
+### Security Model
+
+`firestore.rules` permits `get` on individual `urls/{shortId}` documents and `update` only when `clicks` is the sole modified field, remains an integer, and increases by exactly `1`. Every other read and write operation (including `list`, `create`, `delete`, and all access to `meta/counter`) is denied.
