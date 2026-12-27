@@ -79,3 +79,15 @@ Upload the Firestore rules and static Hosting files:
 ```bash
 firebase deploy --only firestore:rules,hosting
 ```
+
+
+### Usage
+
+```bash
+zlink add https://example.com/some/path   # Creates a short link and prints its URL
+zlink stats 100000                        # Displays target URL, click count, and timestamp
+zlink ls                                  # Prints a table of the latest 20 links
+zlink rm 100000                           # Deletes a short link
+```
+
+If you did not create the symlink, run the commands with `node bin/zlink.js ...`.
