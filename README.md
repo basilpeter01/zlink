@@ -60,3 +60,14 @@ Built zlink for Firebase Firestore, Security Rules, and static hosting to work t
    chmod +x bin/zlink.js
    ln -s "$(pwd)/bin/zlink.js" ~/.local/bin/zlink
    ```
+
+### Configuration
+
+1. Place your downloaded service account JSON in the project root as `serviceAccountKey.json`.
+2. Create a `.env` file in the project root:
+   ```env
+   BASE_URL=https://<your-project-id>.web.app
+   ```
+3. Copy `public/firebase-config.example.js` to `public/firebase-config.js` and paste your Web app's `firebaseConfig` object into it.
+4. Update `.firebaserc` with your Firebase project ID (or run `firebase use --add`).
+5. In Google Cloud Console → APIs & Services → Credentials, restrict the Web API key to your Hosting domains (`https://<your-project-id>.web.app/*` and `https://<your-project-id>.firebaseapp.com/*`).
