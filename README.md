@@ -91,3 +91,20 @@ zlink rm 100000                           # Deletes a short link
 ```
 
 If you did not create the symlink, run the commands with `node bin/zlink.js ...`.
+
+
+## How It Works
+
+### Data Model
+
+```text
+meta/
+  └── counter         { next_id: 916132832 }
+
+urls/
+  └── {shortId}       {
+                        long_url: "https://example.com/some/path",
+                        clicks: 0,
+                        created_at: Timestamp
+                      }
+```
