@@ -1,6 +1,6 @@
-# zlink
+# zlink - URL shortener
 
-A serverless URL shortener and click counter built with Node.js, Firebase Firestore, and Firebase Hosting, managed from a local command-line tool.
+A serverless URL shortener and click counter built with Node.js, Firebase Firestore, and Firebase Hosting, managed from command-line tool.
 
 ## Project Overview
 
