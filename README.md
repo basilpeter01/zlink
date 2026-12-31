@@ -4,7 +4,7 @@ A serverless URL shortener and click counter built with Node.js, Firebase Firest
 
 ## Project Overview
 
-Built zlink for Firebase Firestore, Security Rules, and static hosting to work together without keeping a backend server running. All link management happens locally through a Node.js CLI (`zlink`) that writes directly to Firestore using the Admin SDK, while redirects run on a static HTML page served by Firebase Hosting. Each short code is used directly as its Firestore document ID so lookups stay simple and fast.
+zlink is built using Firebase Firestore, Security Rules, and static hosting to work together without keeping a backend server running. All link management happens locally through a Node.js CLI (`zlink`) that writes directly to Firestore using the Admin SDK, while redirects run on a static HTML page served by Firebase Hosting. Each short code is used directly as its Firestore document ID so lookups stay simple and fast.
 
 ## Features
 
