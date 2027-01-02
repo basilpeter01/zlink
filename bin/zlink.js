@@ -104,21 +104,34 @@ async function cmdRm(rawId) {
   console.log(`Deleted: ${shortId}`);
 }
 
+const REQUEST_TIMEOUT_MS = 8000;
+
+function withTimeout(promise, ms = REQUEST_TIMEOUT_MS) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`Request timed out. Check your connection.`));
+    }, ms);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 const [command, arg] = process.argv.slice(2);
 
 try {
   switch (command) {
     case 'add':
-      await cmdAdd(arg);
+      await withTimeout(cmdAdd(arg));
       break;
     case 'stats':
-      await cmdStats(arg);
+      await withTimeout(cmdStats(arg));
       break;
     case 'ls':
-      await cmdLs();
+      await withTimeout(cmdLs());
       break;
     case 'rm':
-      await cmdRm(arg);
+      await withTimeout(cmdRm(arg));
       break;
     default:
       printUsage();
@@ -126,6 +139,7 @@ try {
   }
 } catch (err) {
   console.error(`Error: ${err.message}`);
-  process.exitCode = 1;
+  // Force exit so lingering Firestore gRPC sockets don't keep the process hanging
+  process.exit(1);
 }
 
