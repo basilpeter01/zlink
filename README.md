@@ -8,7 +8,7 @@ zlink is built using Firebase Firestore, Security Rules, and static hosting to w
 
 ## Features
 
-- Creates 6-character Base62 short links from an atomic counter starting at `62^5` (`916132832` → `100000`).
+- Creates non-sequential 6-character Base62 short links by running an atomic counter (`meta/counter`) through a reversible `BigInt` modular scramble (`mod 62^6`), keeping zero collisions without exposing sequential IDs (e.g., `916132832` → `t97fMD`, `916132833` → `5sPS8Q`).
 - Validates input URLs to allow only `http://` and `https://` schemes and blocks self-referential links to prevent redirect loops.
 - Tracks total clicks per link using Firestore's atomic `increment(1)` operation.
 - Serves redirects from a static page on Firebase Hosting with a 404 fallback for missing or invalid codes.
@@ -81,9 +81,9 @@ firebase deploy --only firestore:rules,hosting
 
 ```bash
 zlink add https://example.com/some/path   # Creates a short link and prints its URL
-zlink stats 100000                        # Displays target URL, click count, and timestamp
+zlink stats t97fMD                        # Displays target URL, click count, and timestamp
 zlink ls                                  # Prints a table of the latest 20 links
-zlink rm 100000                           # Deletes a short link
+zlink rm t97fMD                           # Deletes a short link
 ```
 
 If you did not create the symlink, run the commands with `node bin/zlink.js ...`.
@@ -108,12 +108,12 @@ urls/
 
 1. `bin/zlink.js` validates the URL with `lib/validate.js`.
 2. `lib/firebase.js` authenticates with `firebase-admin` using `serviceAccountKey.json` (which bypasses Security Rules).
-3. A Firestore transaction reads `meta/counter.next_id`, increments it by `1`, encodes the value to Base62 via `lib/base62.js`, and writes `urls/{shortId}` with `clicks: 0` and a server timestamp.
+3. A Firestore transaction reads `meta/counter.next_id`, increments it by `1`, passes the integer through `encodeShortCode()` in `lib/base62.js` — which scrambles it via `(id * A + B) mod 62^6` with `gcd(A, 62) = 1`, Base62-encodes it, and pads to 6 characters — then writes `urls/{shortId}` with `clicks: 0` and a server timestamp.
 4. The CLI prints `${BASE_URL}/${shortId}` and exits.
 
 ### Read Path (Visitor Browser)
 
-1. `firebase.json` rewrites every path (such as `/100000`) to `public/index.html`.
+1. `firebase.json` rewrites every path (such as `/t97fMD`) to `public/index.html`.
 2. The script extracts `shortId` from `window.location.pathname` and calls `getDoc(doc(db, 'urls', shortId))` using the Web SDK config from `public/firebase-config.js`.
 3. If the document exists and `long_url` uses `http:` or `https:`, the browser sends `updateDoc(ref, { clicks: increment(1) })`, racing it against a 400 ms timeout so a slow network does not stall navigation.
 4. `window.location.replace(longUrl)` redirects the visitor to the destination.
