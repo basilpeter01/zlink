@@ -75,7 +75,7 @@ async function cmdLs() {
   const rows = snap.docs.map((doc) => {
     const d = doc.data();
     return {
-      code: doc.id,
+      shortUrl: `${BASE_URL}/${doc.id}`,
       clicks: d.clicks ?? 0,
       url: d.long_url.length > 60 ? d.long_url.slice(0, 57) + '...' : d.long_url,
       created: d.created_at?.toDate?.().toISOString().slice(0, 10) ?? '—',
