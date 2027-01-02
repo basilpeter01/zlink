@@ -2,7 +2,7 @@
 import { resolve } from 'node:path';
 import dotenv from 'dotenv';
 import { db, FieldValue, PROJECT_ROOT } from '../lib/firebase.js';
-import { encodeBase62, INITIAL_ID } from '../lib/base62.js';
+import { encodeShortCode, INITIAL_ID } from '../lib/base62.js';
 import { validateUrl, validateShortId } from '../lib/validate.js';
 
 // Load .env from the repo root so the CLI works from any directory when symlinked
@@ -25,7 +25,7 @@ async function cmdAdd(rawUrl) {
   const shortId = await db.runTransaction(async (tx) => {
     const snap = await tx.get(counterRef);
     const currentId = snap.exists ? snap.data().next_id : INITIAL_ID;
-    const code = encodeBase62(currentId);
+    const code = encodeShortCode(currentId);
 
     tx.set(counterRef, { next_id: currentId + 1 }, { merge: true });
     tx.set(db.collection('urls').doc(code), {
