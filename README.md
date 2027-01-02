@@ -1,10 +1,10 @@
-# zlink - URL shortener
+# zlink-cli - URL shortener
 
-A serverless URL shortener and click counter built with Node.js, Firebase Firestore, and Firebase Hosting, managed from command-line tool.
+A CLI-based URL shortener and click counter built with Node.js, Firebase Firestore, and Firebase Hosting.
 
 ## Project Overview
 
-zlink is built using Firebase Firestore, Security Rules, and static hosting to work together without keeping a backend server running. All link management happens locally through a Node.js CLI (`zlink`) that writes directly to Firestore using the Admin SDK, while redirects run on a static HTML page served by Firebase Hosting. Each short code is used directly as its Firestore document ID so lookups stay simple and fast.
+zlink-cli is built using Firebase Firestore, Security Rules, and static hosting to work together without keeping a backend server running. It is meant for, single-user use: all link management happens locally through a Node.js CLI (`zlink`) that writes directly to Firestore using the Admin SDK, while redirects run on a static HTML page served by Firebase Hosting. Each short code is used directly as its Firestore document ID so lookups stay simple and fast.
 
 ## Features
 
@@ -41,8 +41,8 @@ zlink is built using Firebase Firestore, Security Rules, and static hosting to w
 
 1. Clone the repository and install dependencies:
    ```bash
-   git clone https://github.com/basilpeter01/zlink.git
-   cd zlink
+   git clone https://github.com/basilpeter01/zlink-cli.git
+   cd zlink-cli
    npm install
    ```
 
