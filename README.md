@@ -82,7 +82,7 @@ firebase deploy --only firestore:rules,hosting
 ```bash
 zlink add https://example.com/some/path   # Creates a short link and prints its URL
 zlink stats t97fMD                        # Displays target URL, click count, and timestamp
-zlink ls                                  # Prints a table of the latest 20 links
+zlink ls                                  # Lists the latest 20 links
 zlink rm t97fMD                           # Deletes a short link
 ```
 

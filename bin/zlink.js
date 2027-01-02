@@ -8,7 +8,12 @@ import { validateUrl, validateShortId } from '../lib/validate.js';
 // Load .env from the repo root so the CLI works from any directory when symlinked
 dotenv.config({ path: resolve(PROJECT_ROOT, '.env'), quiet: true });
 
-const BASE_URL = (process.env.BASE_URL).replace(/\/+$/, '');
+if (!process.env.BASE_URL) {
+  console.error('Error: BASE_URL is not set.');
+  process.exit(1);
+}
+
+const BASE_URL = process.env.BASE_URL.replace(/\/+$/, '');
 
 function printUsage() {
   console.log(`Usage:
@@ -72,17 +77,16 @@ async function cmdLs() {
     return;
   }
 
-  const rows = snap.docs.map((doc) => {
+  snap.docs.forEach((doc, i) => {
     const d = doc.data();
-    return {
-      shortUrl: `${BASE_URL}/${doc.id}`,
-      clicks: d.clicks ?? 0,
-      url: d.long_url.length > 60 ? d.long_url.slice(0, 57) + '...' : d.long_url,
-      created: d.created_at?.toDate?.().toISOString().slice(0, 10) ?? '—',
-    };
-  });
+    const clicks = d.clicks ?? 0;
+    const clickLabel = clicks === 1 ? '1 click' : `${clicks} clicks`;
+    const date = d.created_at?.toDate?.().toISOString().slice(0, 10) ?? '—';
+    const url = d.long_url.length > 70 ? d.long_url.slice(0, 67) + '...' : d.long_url;
 
-  console.table(rows);
+    console.log(`${i + 1}. ${BASE_URL}/${doc.id}  (${clickLabel} · ${date})`);
+    console.log(`   → ${url}`);
+  });
 }
 
 async function cmdRm(rawId) {
